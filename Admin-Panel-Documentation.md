@@ -60,30 +60,44 @@ The Dashboard tab allows you to create dynamic analytical views using data from 
 ## 4. Calendar Module
 The Calendar tab connects date-based columns from your database directly to a visual calendar interface.
 
-Data Sources: You can overlay multiple tables on a single calendar. Select the source table, the target Date column, and the Title column.
-Color Coding: Assign different colors to different data sources to easily distinguish events.
-Row Data Context: The entire database row is passed to the calendar event, allowing for complex click interactions or dynamic modals.
+* Data Sources: You can overlay multiple tables on a single calendar. Select the source table, the target Date column, and the Title column.
+
+* Color Coding: Assign different colors to different data sources to easily distinguish events.
+
+* Row Data Context: The entire database row is passed to the calendar event, allowing for complex click interactions or dynamic modals.
+
 ## 5. Workflows Builder
 The Workflows tab enables you to construct multi-step wizards, guiding users through complex data entry processes across multiple related tables.
 
-Global Settings: Click on the root "workflows.json" item to set the main menu name and menu icon for the frontend.
-Workflow Details: Each workflow requires a Title, a Short Description, and an Icon to be beautifully displayed as a premium card in the frontend grid.
-Steps Setup: Add sequential steps and select a Target Table for each form. You can also provide a dedicated description for each individual step.
-Relational Linking (Foreign Keys): Link child records to parent records effortlessly. Select the Foreign Key column in the current step and map it to a previously completed step ID to automatically establish relationships.
-Multiple Records: Use the "Allow adding multiple records" toggle to let users submit multiple entries in a single step (e.g., adding multiple employees to a company) before proceeding to the next stage.
+* Global Settings: Click on the root "workflows.json" item to set the main menu name and menu icon for the frontend.
+
+* Workflow Details: Each workflow requires a Title, a Short Description, and an Icon to be beautifully displayed as a premium card in the frontend grid.
+
+* Steps Setup: Add sequential steps and select a Target Table for each form. You can also provide a dedicated description for each individual step.
+
+* Relational Linking (Foreign Keys): Link child records to parent records effortlessly. Select the Foreign Key column in the current step and map it to a previously completed step ID to automatically establish relationships.
+
+* Multiple Records: Use the "Allow adding multiple records" toggle to let users submit multiple entries in a single step (e.g., adding multiple employees to a company) before proceeding to the next stage.
+
 ## 6. Users Management
 The Users tab is dedicated to managing access to the frontend CRM interface.
 
-Create Users: Add new frontend user accounts by providing a username and a secure password (which is heavily hashed in the database).
-Active Status Toggle: You can instantly revoke or restore a user's login access by toggling their "Active / Inactive" status, without permanently deleting their historical records from the database.
+* Create Users: Add new frontend user accounts by providing a username and a secure password (which is heavily hashed in the database).
+
+* Active Status Toggle: You can instantly revoke or restore a user's login access by toggling their "Active / Inactive" status, without permanently deleting their historical records from the database.
+
 ## 7. Database & Security
 Manage your core connection and authentication settings.
 
-Database Configuration: Update your PostgreSQL host, port, database name, username, and password. Changes applied here overwrite the environment configurations instantly.
-Security: Change the master password used to access this Sparrow Admin Panel. Ensure you use a strong password to protect your configuration environment.
+* Database Configuration: Update your PostgreSQL host, port, database name, username, and password. Changes applied here overwrite the environment configurations instantly.
+
+* Security: Change the master password used to access this Sparrow Admin Panel. Ensure you use a strong password to protect your configuration environment.
+
 ## 8. System Health & Backups
 Ensure your system is running smoothly and data is safe.
 
-Initialize System Tables: Found in the Health tab, this critical feature builds the base app.users, app.users_log, and app.users_notifications tables. It must be executed on a fresh installation.
-System Diagnostics: Performs live checks on your PHP version, ZIP extensions, directory write permissions, and database connectivity.
-Export / Import Config: Use the top navigation buttons to download (Export) or upload (Import) a ZIP archive containing all your JSON settings. This is highly recommended for creating backups or migrating your setup to a production server.
+* Initialize System Tables: Found in the Health tab, this critical feature builds the base app.users, app.users_log, and app.users_notifications tables. It must be executed on a fresh installation.
+
+* System Diagnostics: Performs live checks on your PHP version, ZIP extensions, directory write permissions, and database connectivity.
+
+* Export / Import Config: Use the top navigation buttons to download (Export) or upload (Import) a ZIP archive containing all your JSON settings. This is highly recommended for creating backups or migrating your setup to a production server.
