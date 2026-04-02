@@ -3,39 +3,60 @@ Welcome to the Sparrow CRM Administration Panel. This tool allows you to configu
 ## 1. Technical Requirements & Database Structure
 Before configuring the CRM, ensure your PostgreSQL database meets these core requirements for the system to function correctly:
 
-Primary Keys (Mandatory): Every table must have a primary key column named id (typically defined as SERIAL or BIGSERIAL). The CRM relies on this exact column name to edit, delete, and view specific records.
-Foreign Keys (Relationships): To link tables (e.g., assigning a Contact to a Company), use standard PostgreSQL foreign keys. The UI will automatically detect them. The recommended naming convention is table_name_id (e.g., company_id).
-ENUM Types: Custom PostgreSQL ENUM types are fully supported. The CRM will automatically detect them and render them as dropdown <select> menus in the frontend forms.
-Boolean Types: Boolean columns (true/false) will automatically render as switch toggles in edit forms and dropdown filters in the data grids.
+* Primary Keys (Mandatory): Every table must have a primary key column named id (typically defined as SERIAL or BIGSERIAL). The CRM relies on this exact column name to edit, delete, and view specific records.
+
+* Foreign Keys (Relationships): To link tables (e.g., assigning a Contact to a Company), use standard PostgreSQL foreign keys. The UI will automatically detect them. The recommended naming convention is table_name_id (e.g., company_id).
+
+* ENUM Types: Custom PostgreSQL ENUM types are fully supported. The CRM will automatically detect them and render them as dropdown <select> menus in the frontend forms.
+
+* Boolean Types: Boolean columns (true/false) will automatically render as switch toggles in edit forms and dropdown filters in the data grids.
+
 ## 2. Schema & Grid Configuration
 The Schema tab is the core of your CRM. It maps directly to your database tables and defines how they are displayed in the frontend Grid.
 
-Sync DB Tables: Click this button to automatically fetch all tables and columns from your connected database.
-Smart Type Mapping: When syncing columns, the system automatically reads native PostgreSQL data types (e.g., int4, varchar, boolean) and maps them to clean frontend types (Text, Number, Date, Boolean, Enum). You can manually adjust these using the provided dropdown lists.
-Remove Tables: You can safely remove a table from your JSON configuration using the red "Delete Table" button without dropping the actual table from the PostgreSQL database.
-Foreign Keys Search & Display: You can assign multiple display columns to a foreign key (e.g., first_name, last_name). In the frontend grid, these render as advanced searchable input fields, making it easy to find relations among thousands of records.
-Visibility & Ordering: Toggle which columns are visible in the grid and use Up/Down arrows to reorder them.
-Configuring Subtables (One-to-Many Relationships)
-The + Add Subtable feature allows you to display related child records directly within the parent record's detail view (e.g., viewing all "Invoices" under a specific "Client" profile).
+* Sync DB Tables: Click this button to automatically fetch all tables and columns from your connected database.
 
-Click + Add Subtable in the Schema editor of your parent table.
-Target Table: The child table you want to display (e.g., invoices).
-Foreign Key Column: The column in the child table that references the parent table's id (e.g., client_id).
+* Smart Type Mapping: When syncing columns, the system automatically reads native PostgreSQL data types (e.g., int4, varchar, boolean) and maps them to clean frontend types (Text, Number, Date, Boolean, Enum). You can manually adjust these using the provided dropdown lists.
+
+* Remove Tables: You can safely remove a table from your JSON configuration using the red "Delete Table" button without dropping the actual table from the PostgreSQL database.
+
+* Foreign Keys Search & Display: You can assign multiple display columns to a foreign key (e.g., first_name, last_name). In the frontend grid, these render as advanced searchable input fields, making it easy to find relations among thousands of records.
+
+* Visibility & Ordering: Toggle which columns are visible in the grid and use Up/Down arrows to reorder them.
+
+* Configuring Subtables (One-to-Many Relationships)
+* The + Add Subtable feature allows you to display related child records directly within the parent record's detail view (e.g., viewing all "Invoices" under a specific "Client" profile).
+
+* Click + Add Subtable in the Schema editor of your parent table.
+
+* Target Table: The child table you want to display (e.g., invoices).
+
+* Foreign Key Column: The column in the child table that references the parent table's id (e.g., client_id).
+
 ## 3. Dashboard Builder
 The Dashboard tab allows you to create dynamic analytical views using data from your database.
 
-Global Settings: Define the main layout grid (using CSS properties like repeat(auto-fit, minmax(300px, 1fr))).
-Stat Cards: Simple metric widgets displaying the total row count of a selected table.
-KPI Cards: Small widgets to display single aggregate numbers based on specific columns (Count, Sum, Average).
-Bar Charts: Visual widgets grouping data by X-Axis and aggregating on Y-Axis.
-Data Lists: Top-N lists displaying recent or specific records directly on the dashboard.
-Advanced Filtering (WHERE Clause)
-You can apply custom SQL filtering to any dashboard widget to restrict the data it processes. Simply enter a valid PostgreSQL condition in the WHERE Clause field.
+* Global Settings: Define the main layout grid (using CSS properties like repeat(auto-fit, minmax(300px, 1fr))).
 
-Do not include the word "WHERE". Just write the condition.
-Examples: status = 'pending' or price > 100 AND is_active = true.
-Use single quotes for strings (e.g., role = 'admin').
-This allows you to create specific widgets like "Total Pending Orders" or "Top Customers from the UK".
+* Stat Cards: Simple metric widgets displaying the total row count of a selected table.
+
+* KPI Cards: Small widgets to display single aggregate numbers based on specific columns (Count, Sum, Average).
+
+* Bar Charts: Visual widgets grouping data by X-Axis and aggregating on Y-Axis.
+
+* Data Lists: Top-N lists displaying recent or specific records directly on the dashboard.
+
+* Advanced Filtering (WHERE Clause)
+* You can apply custom SQL filtering to any dashboard widget to restrict the data it processes. Simply enter a valid PostgreSQL condition in the WHERE Clause field.
+
+* Do not include the word "WHERE". Just write the condition.
+
+* Examples: status = 'pending' or price > 100 AND is_active = true.
+
+* Use single quotes for strings (e.g., role = 'admin').
+
+* This allows you to create specific widgets like "Total Pending Orders" or "Top Customers from the UK".
+
 ## 4. Calendar Module
 The Calendar tab connects date-based columns from your database directly to a visual calendar interface.
 
