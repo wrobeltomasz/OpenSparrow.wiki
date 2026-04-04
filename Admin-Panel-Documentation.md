@@ -1,18 +1,18 @@
-Welcome to the Sparrow CRM Administration Panel. This tool allows you to configure your frontend application, manage database connections, and build dynamic dashboards without writing a single line of code.
+OpenSparrow Administration Panel allows you to configure your frontend application, manage database connections, and build dynamic dashboards without writing a single line of code.
 
 ## 1. Technical Requirements & Database Structure
-Before configuring the CRM, ensure your PostgreSQL database meets these core requirements for the system to function correctly:
+Before configuring the OpenSparrow, ensure your PostgreSQL database meets these core requirements for the system to function correctly:
 
-* Primary Keys (Mandatory): Every table must have a primary key column named id (typically defined as SERIAL or BIGSERIAL). The CRM relies on this exact column name to edit, delete, and view specific records.
+* Primary Keys (Mandatory): Every table must have a primary key column named id (typically defined as SERIAL or BIGSERIAL). The OpenSparrow relies on this exact column name to edit, delete, and view specific records.
 
 * Foreign Keys (Relationships): To link tables (e.g., assigning a Contact to a Company), use standard PostgreSQL foreign keys. The UI will automatically detect them. The recommended naming convention is table_name_id (e.g., company_id).
 
-* ENUM Types: Custom PostgreSQL ENUM types are fully supported. The CRM will automatically detect them and render them as dropdown <select> menus in the frontend forms.
+* ENUM Types: Custom PostgreSQL ENUM types are fully supported. The OpenSparrow will automatically detect them and render them as dropdown <select> menus in the frontend forms.
 
 * Boolean Types: Boolean columns (true/false) will automatically render as switch toggles in edit forms and dropdown filters in the data grids.
 
 ## 2. Schema & Grid Configuration
-The Schema tab is the core of your CRM. It maps directly to your database tables and defines how they are displayed in the frontend Grid.
+The Schema tab is the core of your OpenSparrow. It maps directly to your database tables and defines how they are displayed in the frontend Grid.
 
 * Sync DB Tables: Click this button to automatically fetch all tables and columns from your connected database.
 
@@ -80,7 +80,7 @@ The Workflows tab enables you to construct multi-step wizards, guiding users thr
 * Multiple Records: Use the "Allow adding multiple records" toggle to let users submit multiple entries in a single step (e.g., adding multiple employees to a company) before proceeding to the next stage.
 
 ## 6. Users Management
-The Users tab is dedicated to managing access to the frontend CRM interface.
+The Users tab is dedicated to managing access to the frontend OpenSparrow interface.
 
 * Create Users: Add new frontend user accounts by providing a username and a secure password (which is heavily hashed in the database).
 
