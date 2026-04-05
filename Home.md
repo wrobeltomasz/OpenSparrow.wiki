@@ -10,10 +10,10 @@
 We strictly avoid heavy frameworks (like React, Vue, Laravel, or Bootstrap). 
 * **Zero build steps:** No `npm install`, no Webpack, no compilation.
 * **Extremely fast:** Loads instantly on any hardware.
-* **Easy to maintain:** Plain PHP and Vanilla JS that will work for years without "dependency hell".
+* **Easy to maintain:** Plain PHP and Vanilla JS that will work for years without any dependency.
 
 ## Tech Stack
-* **Backend:** PHP 8.2+
+* **Backend:** PHP 8.0+
 * **Frontend:** Vanilla JS & CSS3
 * **Database:** PostgreSQL 14+
 * **Infrastructure:** Docker (Alpine Linux)
