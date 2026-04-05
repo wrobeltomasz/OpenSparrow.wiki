@@ -1,6 +1,6 @@
-# Welcome to the OpenSparrow Wiki!
-
 ![Banner](https://github.com/user-attachments/assets/16150549-81c2-449d-ab04-eb914e2cdb0c)
+
+**Welcome to the OpenSparrow Wiki!**
 
 **OpenSparrow** is a lightweight, modern, and self-hosted Open Source & Admin Panel. It is designed for speed, simplicity, and easy customization without the bloat of heavy front-end frameworks or code.
 
