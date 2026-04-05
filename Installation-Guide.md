@@ -1,5 +1,3 @@
-# Installation Guide
-
 OpenSparrow can be installed in two ways: using **Docker** (recommended for speed and consistency) or **Manual Setup** on a standard PHP/PostgreSQL server.
 
 ---
@@ -13,63 +11,62 @@ This method is the fastest and ensures that your environment matches the project
 
 ### Setup Steps
 1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/wrobeltomasz/open-sparrow.git](https://github.com/wrobeltomasz/open-sparrow.git)
-   cd open-sparrow
+git clone https://github.com/wrobeltomasz/open-sparrow.git
+cd open-sparrow
 
-Launch the environment:
-
-Bash
+2. **Launch the environment:**
 docker-compose up -d
-Access the app:
-Open your browser and go to http://localhost:8080.
 
-The Docker setup automatically configures the PHP 8.2-FPM container, Nginx server, and a PostgreSQL 16 database.
+3. **Access the app:**
+Open your browser and go to `http://localhost:8080`.
+
+*The Docker setup automatically configures the PHP 8.2-FPM container, Nginx server, and a PostgreSQL 16 database.*
+
+---
 
 ## Option 2: Manual Installation (Standard Server)
 Use this method if you are deploying to a traditional VPS or shared hosting that supports PostgreSQL.
 
-Prerequisites
-PHP: version 8.2 or higher.
+### Prerequisites
+* **PHP:** version 8.2 or higher.
+* **PHP Extensions:** `php-pgsql`, `php-pdo_pgsql`, `php-json`.
+* **Database:** PostgreSQL 14 or higher.
+* **Web Server:** Nginx or Apache.
 
-PHP Extensions: php-pgsql, php-pdo_pgsql, php-json.
+### Setup Steps
+1. **Copy Files:**
+Upload all project files to your web server's root directory (e.g., `/var/www/html`).
 
-Database: PostgreSQL 14 or higher.
+2. **Database Setup:**
+* Create a new PostgreSQL database (e.g., `opensparrow_db`).
+* Ensure your database user has permissions to create and modify tables.
 
-Web Server: Nginx or Apache.
+3. **Configuration:**
+* Navigate to `includes/db.php`.
+* Update the connection variables with your database credentials:
+  ```
+  $host = "your_host";
+  $port = "5432";
+  $dbname = "opensparrow_db";
+  $user = "your_user";
+  $password = "your_password";
+  ```
 
-Setup Steps
-Copy Files:
-Upload all project files to your web server's root directory (e.g., /var/www/html).
+4. **Permissions:**
+Ensure the `includes/` folder is writable by the web server to allow the Admin Panel to update configuration files like `schema.json`.
 
-Database Setup:
+---
 
-Create a new PostgreSQL database (e.g., opensparrow_db).
-
-Import the initial schema (if provided in /sql folder) or ensure the user has permissions to create tables.
-
-Configuration:
-
-Navigate to includes/db.php.
-
-Update the connection string with your database credentials:
-
-PHP
-$host = "your_host";
-$port = "5432";
-$dbname = "opensparrow_db";
-$user = "your_user";
-$password = "your_password";
-Permissions:
-Ensure the includes/ folder is writable by the web server (to allow the Admin Panel to update schema.json).
-
-Default Login
+## Default Login
 Once installed, use the following credentials to access the panel:
+* **Username:** `admin`
+* **Password:** `admin` 
 
-Username: admin
-Password: admin (Please change this immediately after your first login!)
+**CRITICAL:** Please change the default password immediately after your first successful login!
 
-Troubleshooting
-Database Connection Error: Verify that your PostgreSQL service is running and that the credentials in db.php (Manual) or .env (Docker) are correct.
-Permission Denied: If the UI doesn't save changes, check if the server has write access to includes/schema.json.
+---
 
+## Troubleshooting
+* **Database Connection Error:** Verify that your PostgreSQL service is running and that the credentials in `db.php` (Manual) or the environment variables (Docker) are correct.
+* **Permission Denied:** If the UI doesn't save changes in the Admin Panel, check if the server has write access to the `includes/` directory and `includes/schema.json` file.
+* **Blank Page:** Check your PHP error logs. Ensure that all required extensions (`php-pgsql`) are installed and enable
