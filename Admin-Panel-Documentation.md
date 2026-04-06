@@ -24,6 +24,19 @@ The Schema tab is the core of your OpenSparrow. It maps directly to your databas
 
 * Visibility & Ordering: Toggle which columns are visible in the grid and use Up/Down arrows to reorder them.
 
+* Validation Rules (RegExp): You can enforce strict data formats using Regular Expressions. If the user input fails to match the pattern, your custom error message is displayed. 
+Useful examples:
+> * Email Address: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$
+> * Phone Number (9 to 15 digits, optional +): ^+?[0-9]{9,15}$
+> * Postal Code (XX-XXX): ^[0-9]{2}-[0-9]{3}$
+> * Website URL (http/https): ^https?://.*$
+> * Username (3-16 chars, letters, numbers, underscores): ^[a-zA-Z0-9_]{3,16}$
+> * Price / Decimal (optional up to 2 decimal places): ^d+(.d{1,2})?$
+> * Date (YYYY-MM-DD): ^d{4}-d{2}-d{2}$
+> * Time (24-hour format HH:MM): ^([01]d|2[0-3]):[0-5]d$
+> * Strong Password (min 8 chars, 1 uppercase, 1 lowercase, 1 number): ^(?=.*[a-z])(?=.*[A-Z])(?=.*d).{8,}$
+> * IPv4 Address: ^(?:[0-9]{1,3}.){3}[0-9]{1,3}$
+
 * Configuring Subtables (One-to-Many Relationships)
 * The + Add Subtable feature allows you to display related child records directly within the parent record's detail view (e.g., viewing all "Invoices" under a specific "Client" profile).
 
