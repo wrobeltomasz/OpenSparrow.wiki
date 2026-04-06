@@ -22,6 +22,11 @@ Open your browser and go to `http://localhost:8080`.
 
 *The Docker setup automatically configures the PHP 8.2-FPM container, Nginx server, and a PostgreSQL 16 database.*
 
+**Note for Linux users**
+If you get a permission denied error while running docker compose, ensure you have sudo privileges or that your user is added to the docker group.
+
+`sudo docker compose up -d --build`
+
 ---
 
 ## Option 2: Manual Installation (Standard Server)
