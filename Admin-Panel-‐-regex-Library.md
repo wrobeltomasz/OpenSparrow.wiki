@@ -5,7 +5,7 @@
 3.  Escape Special Characters: If you want to validate characters that have special meaning in regex (like dots, pluses, parentheses), remember to escape them with a backslash (e.g., . for a literal dot).
 4.  Custom Messages: Always provide a clear "Validation Error Message" alongside your regex so users know exactly what format is expected.
 
-## 50 RegExp Examples for Validation
+## RegExp Examples for Validation
 
 1.  ^[a-zA-Z0-9.\_%+-]+@[a-zA-Z0-9.-]+.[a-zA-Z]{2,}$ - Standard Email Address
 2.  ^+?[0-9]{9,15}$ - International Phone Number (allows optional leading plus and 9-15 digits)
