@@ -1,5 +1,3 @@
-OpenSparrow features a highly secure, centralized, and lightweight file management system. True to our core philosophy, this module delivers enterprise-grade capabilities—like polymorphic relations, tagging, and advanced security—using **zero external frontend or backend frameworks**. No heavy libraries, just pure PHP 8.x and Vanilla JavaScript.
-
 ## Key Features
 
 * **Universal Attachments (Polymorphic Relations):** Attach files to any record in the system. Whether it's a Client, an Invoice, or a Task, files can be seamlessly linked using `related_table` and `related_id`.
