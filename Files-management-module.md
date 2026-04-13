@@ -16,7 +16,7 @@ Security is built into the foundation of the Files Module. We handle user upload
 * **XSS Mitigation:** Files capable of carrying malicious payloads (like `SVG` images) are automatically forced to download (`application/octet-stream`) rather than rendering inline.
 * **Access Control:** Files are shielded by the proxy script (`file_download.php`). Physical storage directories are completely blocked from direct public web access.
 
-## 🛠 Technical Implementation
+## Technical Implementation
 
 ### Database Structure
 All file metadata is stored in the `app.files` table. The physical files are stored safely on the disk, keeping your database lightweight.
